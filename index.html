@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>رمضان | شهر الرحمة والبركة</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600;700&family=Markazi+Text:wght@500;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap");
+
+    :root {
+      --sand: #fff7d6;
+      --night: #0f4a63;
+      --night-soft: #1a6e84;
+      --gold: #ffb703;
+      --mint: #3ddc97;
+      --rose: #ff6f61;
+      --ink: #1f2a2e;
+      --card: rgba(255, 255, 255, 0.9);
+      --line: rgba(15, 74, 99, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Reem Kufi", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 500px at 85% -12%, rgba(61, 220, 151, 0.45), transparent 56%),
+        radial-gradient(900px 460px at 3% 6%, rgba(255, 111, 97, 0.35), transparent 58%),
+        linear-gradient(180deg, #fffce9 0%, #fff5c8 46%, #ffeeb1 100%);
+      padding-bottom: 72px;
+    }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(13, 36, 56, 0.08), transparent 40%),
+        radial-gradient(circle at 18% 22%, rgba(224, 171, 68, 0.12), transparent 35%);
+    }
+
+    .container {
+      width: min(1100px, 92vw);
+      margin: 10px auto 0;
+      padding: 20px 0 64px;
+    }
+
+    .quote-banner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-top: 1px solid rgba(13, 36, 56, 0.14);
+      border-bottom: 1px solid rgba(13, 36, 56, 0.14);
+      backdrop-filter: blur(4px);
+      white-space: nowrap;
+      height: 42px;
+      display: flex;
+      align-items: center;
+    }
+
+    .quote-banner.top {
+      background: linear-gradient(90deg, rgba(255, 183, 3, 0.42), rgba(61, 220, 151, 0.4));
+    }
+
+    .quote-banner.bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+      background: linear-gradient(90deg, rgba(255, 111, 97, 0.92), rgba(255, 183, 3, 0.92));
+      color: #1f2a2e;
+      border-color: rgba(15, 74, 99, 0.24);
+    }
+
+    .quote-track {
+      display: inline-flex;
+      gap: 36px;
+      padding-inline: 20px;
+      min-width: max-content;
+      font-size: 0.93rem;
+      animation: scrollQuote 16s linear infinite;
+      will-change: transform;
+    }
+
+    .quote-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quote-track span::before {
+      content: "✦";
+      opacity: 0.7;
+      font-size: 0.76rem;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--night);
+      font-size: 0.92rem;
+      opacity: 0.85;
+    }
+
+    .left-top-stack {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .left-top-stack > * {
+      margin-left: 0;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    .inspired-header {
+      margin: 6px 0 2px;
+      text-align: left;
+      color: var(--night);
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .inspired-header a {
+      color: #e5533d;
+      text-decoration: underline;
+    }
+
+    .badge {
+      background: rgba(13, 36, 56, 0.08);
+      border: 1px solid rgba(13, 36, 56, 0.12);
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+
+    .badge-refresh {
+      font-family: "Reem Kufi", sans-serif;
+      font-size: 0.92rem;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .hero {
+      margin-top: 16px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.8)),
+        linear-gradient(160deg, rgba(255, 183, 3, 0.3), rgba(61, 220, 151, 0.28));
+      padding: 28px;
+      box-shadow: 0 22px 44px rgba(13, 36, 56, 0.1);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      animation: rise 0.75s ease both;
+    }
+
+    .title {
+      margin: 0;
+      font-family: "Reem Kufi", "Markazi Text", sans-serif;
+      font-size: clamp(1.35rem, 3vw, 2.25rem);
+      color: var(--night);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      margin: 10px 0 18px;
+      font-size: 1.08rem;
+      max-width: 62ch;
+    }
+
+    .chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 0.94rem;
+    }
+
+    .moon-card {
+      border-radius: 24px;
+      background: linear-gradient(170deg, rgba(255, 183, 3, 0.86), rgba(61, 220, 151, 0.8));
+      color: #143240;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .moon-card::before {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      top: -30px;
+      left: -18px;
+      background: radial-gradient(circle, #fff8d5 0%, #ffd166 65%, transparent 68%);
+      opacity: 0.86;
+    }
+
+    .moon-card h2 {
+      margin: 0 0 8px;
+      font-family: "Markazi Text", serif;
+      font-size: 2rem;
+    }
+
+    .flip-scene {
+      perspective: 1000px;
+      margin-top: 8px;
+      min-height: 130px;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 130px;
+      transform-style: preserve-3d;
+      transition: transform 0.7s ease;
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 74, 99, 0.2);
+      background: rgba(255, 255, 255, 0.55);
+      backface-visibility: hidden;
+      display: grid;
+      align-content: center;
+      gap: 8px;
+    }
+
+    .flip-face p {
+      margin: 0;
+      font-size: clamp(0.82rem, 1.5vw, 0.95rem);
+      line-height: 1.6;
+      color: rgba(20, 50, 64, 0.95);
+      overflow-wrap: anywhere;
+    }
+
+    .flip-face small {
+      color: rgba(20, 50, 64, 0.75);
+    }
+
+    .flip-face.back {
+      transform: rotateY(180deg);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      backdrop-filter: blur(4px);
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(13, 36, 56, 0.08);
+      animation: rise 0.75s ease both;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      color: var(--night);
+      font-size: 1.3rem;
+    }
+
+    .quran-listen-card {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 12px;
+      align-items: center;
+      background:
+        linear-gradient(130deg, rgba(61, 220, 151, 0.24), rgba(255, 183, 3, 0.3)),
+        rgba(255, 255, 255, 0.92);
+    }
+
+    .quran-listen-intro {
+      border-radius: 14px;
+      background: rgba(15, 74, 99, 0.9);
+      color: #f3fbff;
+      padding: 12px;
+      min-height: 100%;
+      display: grid;
+      align-content: center;
+      gap: 6px;
+    }
+
+    .quran-listen-intro h3 {
+      margin: 0;
+      color: #fff2cc;
+      font-size: 1.14rem;
+    }
+
+    .quran-listen-intro p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: rgba(243, 251, 255, 0.9);
+    }
+
+    .quran-mini-card {
+      margin-top: 8px;
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: grid;
+      gap: 4px;
+    }
+
+    .quran-mini-card strong {
+      color: #fff2cc;
+      font-size: 0.95rem;
+    }
+
+    .quran-mini-card span {
+      font-size: 0.84rem;
+      color: rgba(243, 251, 255, 0.92);
+      line-height: 1.45;
+    }
+
+    .quran-listen-card .list {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .islamweb-feature {
+      margin: 18px auto 4px;
+      border: 1px solid rgba(15, 74, 99, 0.24);
+      border-radius: 20px;
+      padding: 16px;
+      background: linear-gradient(130deg, rgba(255, 183, 3, 0.3), rgba(61, 220, 151, 0.3));
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(15, 74, 99, 0.12);
+    }
+
+    .islamweb-feature h3 {
+      margin: 0 0 6px;
+      color: var(--night);
+      font-size: 1.2rem;
+    }
+
+    .islamweb-feature p {
+      margin: 0 0 10px;
+      color: rgba(15, 74, 99, 0.9);
+      font-size: 0.95rem;
+    }
+
+    .islamweb-link {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: #fff;
+      color: #0f4a63;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid rgba(15, 74, 99, 0.24);
+    }
+
+    .schedule {
+      display: grid;
+      gap: 8px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px dashed rgba(13, 36, 56, 0.18);
+      background: rgba(255, 255, 255, 0.68);
+      font-size: 0.92rem;
+    }
+
+    .focus {
+      margin-top: 14px;
+      border-radius: 14px;
+      padding: 10px;
+      background: linear-gradient(130deg, rgba(255, 183, 3, 0.26), rgba(61, 220, 151, 0.24));
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+
+    .list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.95rem;
+    }
+
+    .list li {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(13, 36, 56, 0.12);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .actions {
+      margin-top: 20px;
+      border-radius: 22px;
+      background: linear-gradient(150deg, rgba(61, 220, 151, 0.35), rgba(255, 183, 3, 0.38));
+      color: #1f2a2e;
+      border: 1px solid rgba(15, 74, 99, 0.2);
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .actions h3 {
+      margin: 0;
+      font-size: 1.34rem;
+      color: #0f4a63;
+    }
+
+    .message-editor {
+      border-top: 1px dashed rgba(255, 255, 255, 0.3);
+      padding-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .message-editor p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: rgba(15, 74, 99, 0.85);
+    }
+
+    .message-editor textarea {
+      width: 100%;
+      min-height: 88px;
+      resize: vertical;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 74, 99, 0.26);
+      background: rgba(255, 255, 255, 0.85);
+      color: #1f2a2e;
+      font-family: "Reem Kufi", sans-serif;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    .message-editor button {
+      justify-self: start;
+      border: 1px solid rgba(15, 74, 99, 0.34);
+      background: rgba(255, 255, 255, 0.7);
+      color: #0f4a63;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-family: "Reem Kufi", sans-serif;
+      cursor: pointer;
+    }
+
+    .quote-editors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quote-editor {
+      border-top: 1px dashed rgba(255, 255, 255, 0.3);
+      padding-top: 10px;
+      margin-top: 4px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .quote-editor h4 {
+      margin: 0;
+      color: #0f4a63;
+      font-size: 1rem;
+    }
+
+    .quote-editor p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: rgba(15, 74, 99, 0.85);
+    }
+
+    .quote-editor textarea {
+      width: 100%;
+      min-height: 80px;
+      resize: vertical;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 74, 99, 0.26);
+      background: rgba(255, 255, 255, 0.85);
+      color: #1f2a2e;
+      font-family: "Reem Kufi", sans-serif;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    .quote-editor button {
+      justify-self: start;
+      border: 1px solid rgba(15, 74, 99, 0.34);
+      background: rgba(255, 255, 255, 0.7);
+      color: #0f4a63;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-family: "Reem Kufi", sans-serif;
+      cursor: pointer;
+    }
+
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.93rem;
+      border: 1px solid rgba(15, 74, 99, 0.22);
+      border-radius: 10px;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--mint);
+    }
+
+    .meter {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(15, 74, 99, 0.14);
+      overflow: hidden;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #5dbf9d, #f4cd8a);
+      transition: width 0.25s ease;
+    }
+
+    .meter-note {
+      font-size: 0.9rem;
+      color: rgba(15, 74, 99, 0.9);
+    }
+
+    .kids-section {
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(13, 36, 56, 0.08);
+    }
+
+    .kids-section h3 {
+      margin: 0 0 12px;
+      color: var(--night);
+      font-size: 1.24rem;
+    }
+
+    .kids-grid {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .kids-scene {
+      perspective: 900px;
+      min-height: 95px;
+    }
+
+    .kids-card {
+      min-height: 95px;
+      width: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s ease;
+      cursor: pointer;
+    }
+
+    .kids-card.is-flipped,
+    .kids-scene:hover .kids-card {
+      transform: rotateY(180deg);
+    }
+
+    .kids-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(13, 36, 56, 0.16);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 248, 232, 0.92));
+      padding: 10px;
+      display: grid;
+      align-content: center;
+      gap: 4px;
+      backface-visibility: hidden;
+    }
+
+    .kids-face strong {
+      color: var(--night);
+      font-size: 0.96rem;
+    }
+
+    .kids-face span {
+      color: rgba(13, 36, 56, 0.8);
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .kids-face.back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, rgba(255, 111, 97, 0.92), rgba(255, 183, 3, 0.92));
+      border-color: rgba(15, 74, 99, 0.22);
+    }
+
+    .kids-face.back strong,
+    .kids-face.back span {
+      color: #203039;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(13, 36, 56, 0.72);
+    }
+
+    .footer a {
+      color: var(--night);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scrollQuote {
+      from {
+        transform: translateX(100%);
+      }
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .quran-listen-card {
+        grid-column: span 2;
+      }
+
+      .kids-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(95vw, 1100px);
+      }
+
+      .hero {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quran-listen-card {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+      }
+
+      .quran-listen-card .list {
+        grid-template-columns: 1fr;
+      }
+
+      .checks {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-editors {
+        grid-template-columns: 1fr;
+      }
+
+      .kids-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky"></div>
+  <div class="quote-banner top">
+    <div class="quote-track" id="topTrack" aria-live="polite"></div>
+  </div>
+  <main class="container">
+    <div class="left-top-stack">
+      <button class="badge badge-refresh" id="refreshBadge" type="button">صفحة عربية للتخطيط والعبادة</button>
+      <h2 class="inspired-header">
+        Inspired by <a href="https://www.youtube.com/@MohamedAnsary/videos" target="_blank" rel="noopener noreferrer">Mohamed Ansary</a>
+      </h2>
+    </div>
+    <div class="topline">
+      <div>شهر رمضان 1447 هـ</div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <h1 class="title">رمضان شهر الرحمة والتغيير</h1>
+        <p class="subtitle">هذه الصفحة تساعدك على تنظيم يومك في رمضان: عبادة، قرآن، صدقة، وصلة رحم. اختر ما يناسبك وابدأ بثبات بسيط.</p>
+        <div class="chips">
+          <span class="chip">نية صادقة</span>
+          <span class="chip">ورد يومي</span>
+          <span class="chip">إفطار صائم</span>
+          <span class="chip">دعاء وقت السحر</span>
+        </div>
+      </div>
+      <aside class="moon-card">
+        <h2>رسائل رمضانية</h2>
+        <div class="flip-scene">
+          <div class="flip-card" id="messageFlipCard">
+            <div class="flip-face front">
+              <small>العربية</small>
+              <p id="messageAr">اجعل لكل يوم عملًا لا يراك فيه أحد إلا الله.</p>
+            </div>
+            <div class="flip-face back">
+              <small>English</small>
+              <p id="messageEn">Set aside one daily deed that only God sees.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h3>جدول يوم رمضاني</h3>
+        <div class="schedule">
+          <div class="item"><span>بعد الفجر</span><span>أذكار + قرآن</span></div>
+          <div class="item"><span>قبل الظهر</span><span>عمل وإتقان</span></div>
+          <div class="item"><span>قبل المغرب</span><span>دعاء واستعداد للإفطار</span></div>
+          <div class="item"><span>بعد العشاء</span><span>تراويح أو قيام</span></div>
+        </div>
+        <div class="focus">الهدف: عبادة متوازنة لا تضر العمل ولا الأسرة.</div>
+      </article>
+
+      <article class="panel">
+        <h3>قيم رمضان</h3>
+        <ul class="list">
+          <li>الصبر وضبط اللسان.</li>
+          <li>الإخلاص في العمل الخفي.</li>
+          <li>الرحمة مع الأهل والجيران.</li>
+          <li>شكر النعم وتجنب الإسراف.</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h3>أنشطة عائلية</h3>
+        <ul class="list">
+          <li>قراءة صفحة قرآن جماعية بعد المغرب.</li>
+          <li>تجهيز وجبة وإرسالها لمحتاج.</li>
+          <li>جلسة قصيرة عن خلق نبوي كل يومين.</li>
+          <li>لوحة متابعة للأطفال للأذكار والصلاة.</li>
+        </ul>
+      </article>
+
+      <article class="panel quran-listen-card">
+        <div class="quran-listen-intro">
+          <h3>الاستماع إلى القرآن الكريم</h3>
+          <p>استماع يومي قصير ومنتظم يحافظ على الارتباط بالقرآن طوال رمضان.</p>
+          <div class="quran-mini-card">
+            <strong>بطاقة اليوم</strong>
+            <span>ابدأ بسورة الملك قبل النوم بصوت قارئك المفضل.</span>
+          </div>
+        </div>
+        <ul class="list">
+          <li>اختر قارئًا مفضلًا واستمع 10 دقائق بعد الفجر.</li>
+          <li>خصص وقتًا قبل النوم لسورة قصيرة بتدبر.</li>
+          <li>استمع مع الأسرة وشارك معنى آية واحدة.</li>
+          <li>سجل السور التي أنهيتها يوميًا.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="islamweb-feature">
+      <h3>مصدر إسلامي موثوق</h3>
+      <p>للمقالات والفتاوى والمحتوى الشرعي باللغة الإنجليزية:</p>
+      <a class="islamweb-link" href="https://www.islamweb.net/en/" target="_blank" rel="noopener noreferrer">زيارة موقع Islamweb</a>
+    </section>
+
+    <section class="actions">
+      <h3>متابعة إنجازك اليومي</h3>
+      <div class="checks" id="checklist">
+        <label><input type="checkbox" data-id="fajr">صلاة الفجر في وقتها</label>
+        <label><input type="checkbox" data-id="quran">ورد القرآن اليومي</label>
+        <label><input type="checkbox" data-id="charity">صدقة أو مساعدة</label>
+        <label><input type="checkbox" data-id="family">صلة رحم أو اتصال طيب</label>
+      </div>
+      <div class="meter"><span id="meterFill"></span></div>
+      <div class="meter-note" id="meterText">0% تم إنجازه</div>
+      <div class="message-editor">
+        <p>رسائل بطاقة "رسائل رمضانية" (كل سطر: عربي | English) - تتغير كل 10 ثوانٍ:</p>
+        <textarea id="messagesInput"></textarea>
+        <button id="saveMessagesBtn" type="button">حفظ رسائل البطاقة</button>
+      </div>
+      <div class="quote-editors">
+        <div class="quote-editor">
+          <h4>اقتباسات الشريط العلوي</h4>
+          <p>سطر لكل اقتباس:</p>
+          <textarea id="topQuotesInput"></textarea>
+          <button id="saveTopQuotesBtn" type="button">حفظ اقتباسات الأعلى</button>
+        </div>
+        <div class="quote-editor">
+          <h4>اقتباسات الشريط السفلي</h4>
+          <p>سطر لكل اقتباس:</p>
+          <textarea id="bottomQuotesInput"></textarea>
+          <button id="saveBottomQuotesBtn" type="button">حفظ اقتباسات الأسفل</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kids-section">
+      <h3>أنشطة للأطفال في رمضان</h3>
+      <div class="kids-grid" id="kidsGrid">
+        <div class="kids-scene">
+          <div class="kids-card">
+            <div class="kids-face front">
+              <strong>بطاقة دعاء</strong>
+              <span>اكتب دعاء اليوم</span>
+            </div>
+            <div class="kids-face back">
+              <strong>الفكرة</strong>
+              <span>يختار الطفل دعاءً قصيرًا ويردده قبل الإفطار.</span>
+            </div>
+          </div>
+        </div>
+        <div class="kids-scene">
+          <div class="kids-card">
+            <div class="kids-face front">
+              <strong>تحدي الصدقة</strong>
+              <span>عمل خير بسيط</span>
+            </div>
+            <div class="kids-face back">
+              <strong>الفكرة</strong>
+              <span>وضع جزء من المصروف في صندوق صدقة الأسرة.</span>
+            </div>
+          </div>
+        </div>
+        <div class="kids-scene">
+          <div class="kids-card">
+            <div class="kids-face front">
+              <strong>قصة نبوية</strong>
+              <span>5 دقائق بعد المغرب</span>
+            </div>
+            <div class="kids-face back">
+              <strong>الفكرة</strong>
+              <span>قراءة موقف قصير عن الرحمة والصدق ثم مناقشته.</span>
+            </div>
+          </div>
+        </div>
+        <div class="kids-scene">
+          <div class="kids-card">
+            <div class="kids-face front">
+              <strong>مكعب الأذكار</strong>
+              <span>ذكر مع حركة</span>
+            </div>
+            <div class="kids-face back">
+              <strong>الفكرة</strong>
+              <span>يرمي الطفل مكعبًا مكتوبًا عليه أذكار قصيرة ويكررها.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      اللهم بلغنا رمضان وأعنا على الصيام والقيام وغض البصر وحفظ اللسان.
+    </footer>
+  </main>
+  <div class="quote-banner bottom">
+    <div class="quote-track" id="bottomTrack" aria-live="polite"></div>
+  </div>
+
+  <script>
+    const checks = Array.from(document.querySelectorAll("#checklist input"));
+    const meterFill = document.getElementById("meterFill");
+    const meterText = document.getElementById("meterText");
+    const messageFlipCard = document.getElementById("messageFlipCard");
+    const messageAr = document.getElementById("messageAr");
+    const messageEn = document.getElementById("messageEn");
+    const messagesInput = document.getElementById("messagesInput");
+    const saveMessagesBtn = document.getElementById("saveMessagesBtn");
+    const topTrack = document.getElementById("topTrack");
+    const bottomTrack = document.getElementById("bottomTrack");
+    const topQuotesInput = document.getElementById("topQuotesInput");
+    const bottomQuotesInput = document.getElementById("bottomQuotesInput");
+    const saveTopQuotesBtn = document.getElementById("saveTopQuotesBtn");
+    const saveBottomQuotesBtn = document.getElementById("saveBottomQuotesBtn");
+    const refreshBadge = document.getElementById("refreshBadge");
+    const kidsCards = Array.from(document.querySelectorAll(".kids-card"));
+    const key = "ramadan-ar-progress";
+    const messagesKey = "ramadan-ar-bilingual-messages";
+    const topQuotesKey = "ramadan-ar-top-quotes";
+    const bottomQuotesKey = "ramadan-ar-bottom-quotes";
+    const defaultMessages = [
+      ["اجعل لكل يوم عملًا لا يراك فيه أحد إلا الله.", "Set aside one daily deed that only God sees."],
+      ["الثبات في رمضان أعظم من كثرة البداية ثم الانقطاع.", "Consistency in Ramadan matters more than intense starts."],
+      ["أفضل وقت للمراجعة الروحية: بعد الفجر وقبل النوم.", "Best spiritual check-ins: after Fajr and before sleep."],
+      ["قلل الكلام وأكثر الذكر.", "Speak less and remember God more."]
+    ];
+    const defaultTopQuotes = [
+      "رمضان مدرسة القلوب الصادقة.",
+      "من أصلح سريرته أصلح الله علانيته.",
+      "خير العمل أدومه وإن قل.",
+      "اجعل لك خبيئة بينك وبين الله."
+    ];
+    const defaultBottomQuotes = [
+      "الدعاء في رمضان حياة للقلب.",
+      "من فطر صائمًا كان له مثل أجره.",
+      "القرآن في رمضان نور لا ينطفئ.",
+      "الرحمة بالأهل عبادة."
+    ];
+    const kidsActivities = [
+      ["بطاقة دعاء", "اكتب دعاء اليوم", "الفكرة", "يختار الطفل دعاءً قصيرًا ويردده قبل الإفطار."],
+      ["تحدي الصدقة", "عمل خير بسيط", "الفكرة", "وضع جزء من المصروف في صندوق صدقة الأسرة."],
+      ["قصة نبوية", "5 دقائق بعد المغرب", "الفكرة", "قراءة موقف قصير عن الرحمة والصدق ثم مناقشته."],
+      ["مكعب الأذكار", "ذكر مع حركة", "الفكرة", "يرمي الطفل مكعبًا مكتوبًا عليه أذكار قصيرة ويكررها."],
+      ["بطاقة شكر", "اكتب نعمة اليوم", "الفكرة", "يكتب الطفل نعمة واحدة ويحمد الله عليها قبل النوم."],
+      ["ركن القرآن", "صفحة بصوت جميل", "الفكرة", "قراءة صفحة قصيرة مع أحد الوالدين ثم مكافأة لطيفة."],
+      ["هدية الجار", "مشاركة طبق صغير", "الفكرة", "تحضير وجبة خفيفة وإرسالها مع رسالة ود."],
+      ["مسابقة الأخلاق", "خلق اليوم", "الفكرة", "اختيار خلق مثل الصدق وتطبيقه طوال اليوم."]
+    ];
+    let topQuotes = [];
+    let bottomQuotes = [];
+    let messages = [];
+    let topQuoteIndex = 0;
+    let bottomQuoteIndex = 0;
+    let messageIndex = 0;
+    let kidsActivityIndex = 0;
+
+    function setProgress() {
+      const done = checks.filter((item) => item.checked).length;
+      const percent = checks.length ? Math.round((done / checks.length) * 100) : 0;
+      meterFill.style.width = percent + "%";
+      meterText.textContent = percent + "% تم إنجازه";
+    }
+
+    function save() {
+      const data = {};
+      checks.forEach((box) => {
+        data[box.dataset.id] = box.checked;
+      });
+      localStorage.setItem(key, JSON.stringify(data));
+      setProgress();
+    }
+
+    function load() {
+      const data = JSON.parse(localStorage.getItem(key) || "{}");
+      checks.forEach((box) => {
+        box.checked = Boolean(data[box.dataset.id]);
+      });
+      setProgress();
+    }
+
+    function parseQuotes(text) {
+      return text
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
+    }
+
+    function parseMessages(text) {
+      return text
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line) => {
+          const parts = line.split("|");
+          const ar = (parts[0] || "").trim();
+          const en = (parts[1] || "").trim();
+          return ar && en ? [ar, en] : null;
+        })
+        .filter(Boolean);
+    }
+
+    function formatMessagesForInput(list) {
+      return list.map((pair) => `${pair[0]} | ${pair[1]}`).join("\n");
+    }
+
+    function loadMessages() {
+      const saved = JSON.parse(localStorage.getItem(messagesKey) || "null");
+      messages = Array.isArray(saved) && saved.length ? saved : defaultMessages;
+      messagesInput.value = formatMessagesForInput(messages);
+    }
+
+    function renderMessagePair(index) {
+      if (!messages.length) return;
+      const pair = messages[index % messages.length];
+      messageAr.textContent = pair[0];
+      messageEn.textContent = pair[1];
+    }
+
+    function startMessageRotation() {
+      renderMessagePair(messageIndex);
+      setInterval(() => {
+        messageFlipCard.classList.toggle("is-flipped");
+      }, 5000);
+      setInterval(() => {
+        messageIndex = (messageIndex + 1) % messages.length;
+        renderMessagePair(messageIndex);
+      }, 10000);
+    }
+
+    function saveMessages() {
+      const edited = parseMessages(messagesInput.value);
+      messages = edited.length ? edited : defaultMessages;
+      localStorage.setItem(messagesKey, JSON.stringify(messages));
+      messageIndex = 0;
+      renderMessagePair(messageIndex);
+      messageFlipCard.classList.remove("is-flipped");
+    }
+
+    function loadQuotes() {
+      const savedTop = JSON.parse(localStorage.getItem(topQuotesKey) || "null");
+      const savedBottom = JSON.parse(localStorage.getItem(bottomQuotesKey) || "null");
+      topQuotes = Array.isArray(savedTop) && savedTop.length ? savedTop : defaultTopQuotes;
+      bottomQuotes = Array.isArray(savedBottom) && savedBottom.length ? savedBottom : defaultBottomQuotes;
+      topQuotesInput.value = topQuotes.join("\n");
+      bottomQuotesInput.value = bottomQuotes.join("\n");
+    }
+
+    function renderTopTrack() {
+      if (!topQuotes.length) return;
+      const current = topQuotes[topQuoteIndex % topQuotes.length];
+      topTrack.innerHTML = `<span>${current}</span><span>${current}</span><span>${current}</span>`;
+      topQuoteIndex += 1;
+    }
+
+    function renderBottomTrack() {
+      if (!bottomQuotes.length) return;
+      const current = bottomQuotes[bottomQuoteIndex % bottomQuotes.length];
+      bottomTrack.innerHTML = `<span>${current}</span><span>${current}</span><span>${current}</span>`;
+      bottomQuoteIndex += 1;
+    }
+
+    function saveTopQuotes() {
+      const edited = parseQuotes(topQuotesInput.value);
+      topQuotes = edited.length ? edited : defaultTopQuotes;
+      localStorage.setItem(topQuotesKey, JSON.stringify(topQuotes));
+      topQuoteIndex = 0;
+      renderTopTrack();
+    }
+
+    function saveBottomQuotes() {
+      const edited = parseQuotes(bottomQuotesInput.value);
+      bottomQuotes = edited.length ? edited : defaultBottomQuotes;
+      localStorage.setItem(bottomQuotesKey, JSON.stringify(bottomQuotes));
+      bottomQuoteIndex = 0;
+      renderBottomTrack();
+    }
+
+    function renderKidsCards() {
+      if (!kidsCards.length) return;
+      kidsCards.forEach((card, index) => {
+        const [frontTitle, frontText, backTitle, backText] =
+          kidsActivities[(kidsActivityIndex + index) % kidsActivities.length];
+        card.querySelector(".kids-face.front strong").textContent = frontTitle;
+        card.querySelector(".kids-face.front span").textContent = frontText;
+        card.querySelector(".kids-face.back strong").textContent = backTitle;
+        card.querySelector(".kids-face.back span").textContent = backText;
+      });
+    }
+
+    function startKidsFlip() {
+      if (!kidsCards.length) return;
+      renderKidsCards();
+      kidsCards.forEach((card) => {
+        card.addEventListener("click", () => card.classList.toggle("is-flipped"));
+      });
+      setInterval(() => {
+        kidsActivityIndex = (kidsActivityIndex + kidsCards.length) % kidsActivities.length;
+        kidsCards.forEach((card) => card.classList.remove("is-flipped"));
+        renderKidsCards();
+      }, 600000);
+    }
+
+    checks.forEach((box) => box.addEventListener("change", save));
+    refreshBadge.addEventListener("click", () => window.location.reload());
+    saveMessagesBtn.addEventListener("click", saveMessages);
+    saveTopQuotesBtn.addEventListener("click", saveTopQuotes);
+    saveBottomQuotesBtn.addEventListener("click", saveBottomQuotes);
+    loadMessages();
+    startMessageRotation();
+    loadQuotes();
+    renderTopTrack();
+    renderBottomTrack();
+    setInterval(renderTopTrack, 5000);
+    setInterval(renderBottomTrack, 6000);
+    startKidsFlip();
+    load();
+  </script>
+</body>
+</html>
